@@ -9,12 +9,13 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.core.config import settings
-from app.core.security import verify_token
-from app.models.user import User
+from app.schemas.user import User
 from app.crud.user import get_user_by_email
 
 
+
 # Security scheme
+
 security = HTTPBearer()
 
 

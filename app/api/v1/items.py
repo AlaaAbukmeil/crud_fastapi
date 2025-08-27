@@ -7,8 +7,8 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_current_active_user
 from app.crud.item import get_item, get_items, create_item, update_item, delete_item
-from app.schemas.item import Item, ItemCreate, ItemUpdate
-from app.models.user import User
+from app.models.item import Item, ItemCreate, ItemUpdate
+from app.schemas.user import User
 
 router = APIRouter()
 

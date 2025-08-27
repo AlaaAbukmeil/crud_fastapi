@@ -1,44 +1,25 @@
 """
-User Pydantic schemas.
+User database model.
 """
-from typing import Optional
-from pydantic import BaseModel, EmailStr
+from sqlalchemy import Boolean, Column, Integer, String
+from sqlalchemy.orm import relationship
+
+from app.database import Base
 
 
-class UserBase(BaseModel):
-    """Base user schema."""
-    email: Optional[EmailStr] = None
-    is_active: Optional[bool] = True
-    is_superuser: bool = False
-    full_name: Optional[str] = None
+class User(Base):
+    """User model."""
+    __tablename__ = "users"
 
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True, nullable=False)
+    hashed_password = Column(String, nullable=False)
+    full_name = Column(String, index=True)
+    is_active = Column(Boolean, default=True)
+    is_superuser = Column(Boolean, default=False)
 
-class UserCreate(UserBase):
-    """Schema for creating a user."""
-    email: EmailStr
-    password: str
+    # Relationships
+    items = relationship("Item", back_populates="owner")
 
-
-class UserUpdate(UserBase):
-    """Schema for updating a user."""
-    password: Optional[str] = None
-
-
-class UserInDBBase(UserBase):
-    """Base schema for user in database."""
-    id: Optional[int] = None
-
-    class Config:
-        orm_mode = True
-
-
-class User(UserInDBBase):
-    """Schema for user response."""
-    pass
-
-
-class UserInDB(UserInDBBase):
-    """Schema for user in database with hashed password."""
-    hashed_password: str
-
-
+    def __repr__(self):
+        return f"<User(id={self.id}, email='{self.email}')>"

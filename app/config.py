@@ -4,6 +4,9 @@ Application configuration settings.
 from typing import List, Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import field_validator
+import logging
+
+
 
 class Settings(BaseSettings):
     """Application settings."""
@@ -28,6 +31,13 @@ class Settings(BaseSettings):
     # CORS
     BACKEND_CORS_ORIGINS: List[str] = ["http://localhost:3000"]
     
+    # LangChain / AI Configuration
+    OPENAI_API_KEY: Optional[str] = None
+    USE_MOCK_CHATBOT: Optional[bool] = True
+    CHATBOT_MAX_TOKENS: int = 2000
+    CHATBOT_TEMPERATURE: float = 0.7
+
+
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
     def assemble_cors_origins(cls, v):
@@ -37,15 +47,7 @@ class Settings(BaseSettings):
             return v
         raise ValueError(v)
     
-    # Redis (optional)
-    REDIS_URL: Optional[str] = None
-    
-    # Email (optional)
-    SMTP_TLS: bool = True
-    SMTP_PORT: Optional[int] = None
-    SMTP_HOST: Optional[str] = None
-    SMTP_USER: Optional[str] = None
-    SMTP_PASSWORD: Optional[str] = None
+
     
     class Config:
         env_file = ".env"
@@ -53,3 +55,11 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+# Configure root logger
+logging.basicConfig(
+    level=logging.INFO,  # or DEBUG for more detail
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+
+logger = logging.getLogger(__name__)

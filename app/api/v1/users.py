@@ -7,8 +7,8 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_current_active_user, get_current_superuser
 from app.crud.user import get_user, get_users, get_user_by_email, create_user, update_user, delete_user
-from app.schemas.user import User, UserCreate, UserUpdate
-from app.models.user import User as UserModel
+from app.models.user import User, UserCreate, UserUpdate
+from app.schemas.user import User as UserModel
 
 router = APIRouter()
 
@@ -24,22 +24,6 @@ async def read_users(
     users = get_users(db, skip=skip, limit=limit)
     return users
 
-
-@router.post("/", response_model=User)
-async def create_user_endpoint(
-    user_in: UserCreate,
-    db: Session = Depends(get_db),
-    current_user: UserModel = Depends(get_current_superuser)
-) -> Any:
-    """Create new user (superuser only)."""
-    user = get_user_by_email(db=db, email=user_in.email)
-    if user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="The user with this email already exists in the system.",
-        )
-    user = create_user(db=db, user_create=user_in)
-    return user
 
 
 @router.get("/{user_id}", response_model=User)

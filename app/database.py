@@ -34,7 +34,7 @@ def get_db():
 async def create_tables():
     """Create database tables."""
     # Import all models here to ensure they are registered
-    from app.models import user, item  # noqa
+    from app.schemas import user, item, chatbot  # noqa
     
     Base.metadata.create_all(bind=engine)
     print("Database tables created successfully")

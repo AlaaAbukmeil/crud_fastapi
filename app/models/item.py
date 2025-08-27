@@ -1,24 +1,39 @@
-"""
-Item database model.
-"""
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Text
-from sqlalchemy.orm import relationship
-
-from app.database import Base
+from typing import Optional
+from pydantic import BaseModel
 
 
-class Item(Base):
-    """Item model."""
-    __tablename__ = "items"
+class ItemBase(BaseModel):
+    """Base item schema."""
+    title: Optional[str] = None
+    description: Optional[str] = None
+    is_active: Optional[bool] = True
 
-    id = Column(Integer, primary_key=True, index=True)
-    title = Column(String, index=True, nullable=False)
-    description = Column(Text, nullable=True)
-    is_active = Column(Boolean, default=True)
-    owner_id = Column(Integer, ForeignKey("users.id"))
 
-    # Relationships
-    owner = relationship("User", back_populates="items")
+class ItemCreate(ItemBase):
+    """Schema for creating an item."""
+    title: str
 
-    def __repr__(self):
-        return f"<Item(id={self.id}, title='{self.title}')>"
+
+class ItemUpdate(ItemBase):
+    """Schema for updating an item."""
+    pass
+
+
+class ItemInDBBase(ItemBase):
+    """Base schema for item in database."""
+    id: Optional[int] = None
+    title: str
+    owner_id: int
+
+    class Config:
+        orm_mode = True
+
+
+class Item(ItemInDBBase):
+    """Schema for item response."""
+    pass
+
+
+class ItemInDB(ItemInDBBase):
+    """Schema for item in database."""
+    pass

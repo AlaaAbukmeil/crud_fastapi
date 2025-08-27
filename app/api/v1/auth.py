@@ -12,8 +12,8 @@ from app.api.deps import get_db, get_current_user
 from app.core.config import settings
 from app.core.security import create_access_token, verify_password
 from app.crud.user import get_user_by_email, create_user
-from app.schemas.user import User, UserCreate
-from app.schemas.auth import Token
+from app.models.user import User, UserCreate
+from app.models.auth import Token
 
 router = APIRouter()
 
